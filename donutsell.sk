@@ -1,0 +1,37 @@
+# --- zShop: Final Official Version ---
+
+function openConfirmGUI(p: player, item: item, price: number, category: string):
+    set {_amt} to item amount of {_item}
+    set {_total_price} to {_price} * {_amt}
+    
+    # 1. Small caps title, no bold
+    open virtual chest inventory with size 3 named "ᴄᴏɴꜰɪʀᴍ ᴘᴜʀᴄʜᴀѕᴇ" to {_p}
+    
+    # 2. Middle Item - shows count like "64 Dirt"
+    set {_name} to "%{_amt}% %{_item}%"
+    if {_amt} <= 1:
+        set {_name} to "%{_item}%"
+    
+    # Remove &l from name and lore
+    format gui slot 13 of {_p} with {_item} named "&6%{_name}%" with lore "&7Price: &6%{_total_price}%$", "&7Your Balance: &a%{_p}'s balance%$", "", "&e&nClick to buy"
+
+    # 3. Confirm Button - Green Glass Pane
+    format gui slot 11 of {_p} with green stained glass pane named "&aᴄᴏɴꜰɪʀᴍ" to run:
+        if {_p}'s balance >= {_total_price}:
+            remove {_total_price} from {_p}'s balance
+            give {_item} to {_p}
+            # KEEPS GUI OPEN AND UPDATES BALANCE
+            openConfirmGUI({_p}, {_item}, {_price}, {_category})
+        else:
+            send action bar "&cNot enough money!" to {_p}
+
+    # 4. Back Button - Red Glass Pane in BOTTOM LEFT (Slot 18)
+    format gui slot 18 of {_p} with red stained glass pane named "&cʙᴀᴄᴋ" to run:
+        # Put the command for your category menu here
+        execute {_p} command "/shop %{_category}%"
+
+# Example usage for your shop
+on rightclick on sign:
+    if line 1 is "[Shop]":
+        # Example: Buying 64 Dirt for 100$
+        openConfirmGUI(player, 64 of dirt, 100, "blocks")
