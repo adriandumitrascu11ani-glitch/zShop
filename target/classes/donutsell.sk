@@ -1,0 +1,28 @@
+# --- zShop: Final Official Version ---
+
+function openConfirmGUI(p: player, item: item, price: number, category: string):
+    set {_amt} to item amount of {_item}
+    set {_total_price} to {_price} * {_amt}
+    
+    # Small caps title
+    open virtual chest inventory with size 3 named "ᴄᴏɴꜰɪʀᴍ ᴘᴜʀᴄʜᴀѕᴇ" to {_p}
+    
+    # Middle Item - No bold
+    set {_name} to "%{_amt}% %{_item}%"
+    if {_amt} <= 1:
+        set {_name} to "%{_item}%"
+    
+    format gui slot 13 of {_p} with {_item} named "&6%{_name}%" with lore "&7Price: &6%{_total_price}%$", "&7Your Balance: &a%{_p}'s balance%$", "", "&e&nClick to buy"
+
+    # Confirm Button - Green Glass Pane (Slot 11)
+    format gui slot 11 of {_p} with green stained glass pane named "&aᴄᴏɴꜰɪʀᴍ" to run:
+        if {_p}'s balance >= {_total_price}:
+            remove {_total_price} from {_p}'s balance
+            give {_item} to {_p}
+            openConfirmGUI({_p}, {_item}, {_price}, {_category})
+        else:
+            send action bar "&cNot enough money!" to {_p}
+
+    # Back Button - Red Glass Pane (Bottom Left - Slot 18)
+    format gui slot 18 of {_p} with red stained glass pane named "&cʙᴀᴄᴋ" to run:
+        execute {_p} command "/shop %{_category}%"
