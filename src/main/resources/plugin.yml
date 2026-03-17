@@ -1,0 +1,11 @@
+name: zShop
+version: 1.0
+main: me.dnsx.shop.Main
+author: dnsx_
+api-version: 1.20
+depend: [Vault]
+commands:
+  shop:
+    description: Open shop
+  sell:
+    description: Open sell menu

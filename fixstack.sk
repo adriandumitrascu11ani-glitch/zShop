@@ -1,0 +1,21 @@
+# Use this command to give items without breaking stacks
+command /buyitem <item> <integer>:
+    permission: op
+    trigger:
+        set {_item} to arg-1
+        set {_amount} to arg-2
+        
+        # Check if the item is naturally unstackable (max stack of 1)
+        if max stack size of {_item} is 1:
+            loop {_amount} times:
+                if player has space for {_item}:
+                    give player 1 of {_item}
+                else:
+                    drop {_item} at player
+                    send "&cInventory full! Items dropped on ground." to player
+                    stop
+        else:
+            # If it's a normal item (like stone), give it normally
+            give player {_amount} of {_item}
+        
+        send "&aYou bought %{_amount}% of %{_item}%!"

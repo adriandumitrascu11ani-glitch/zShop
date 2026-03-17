@@ -1,0 +1,21 @@
+# --- zShop: Clean Lore Utility ---
+
+on join:
+    # Example: Giving a clean starter item
+    set {_lore::1} to "&7Price: &61,000$"
+    set {_lore::2} to "&7Your Balance: &a%player's balance%$"
+    set {_lore::3} to ""
+    set {_lore::4} to "&eClick to use!"
+    
+    # give 1 of stone named "&fStarter Stone" with lore {_lore::*} to player
+
+# Command to fix an item in your hand to match the new look
+command /fixlore <number>:
+    permission: op
+    trigger:
+        set {_p} to arg-1
+        set line 1 of lore of tool to "&7Price: &6%{_p}%$"
+        set line 2 of lore of tool to "&7Your Balance: &a%player's balance%$"
+        set line 3 of lore of tool to ""
+        set line 4 of lore of tool to "&eClick to use!"
+        send "&aLore updated to match shop style!"
